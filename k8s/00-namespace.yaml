@@ -1,0 +1,11 @@
+# Step 4 (part 1): Create a dedicated namespace
+# ----------------------------------------
+# This keeps our weather app and monitoring stack separate from other
+# workloads. All other resources in k8s/ will go into this namespace.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: weather-monitoring
+  labels:
+    app.kubernetes.io/name: weather-monitoring

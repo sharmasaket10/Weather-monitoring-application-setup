@@ -1,0 +1,5 @@
+# Ansible inventory - change to your target host(s)
+# For local setup on Linux/WSL use:
+#   localhost ansible_connection=local
+
+localhost ansible_connection=local

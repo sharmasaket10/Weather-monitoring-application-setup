@@ -1,0 +1,75 @@
+---
+# Optional: Install Docker, kubectl, and Kind for the weather monitoring stack
+# Run on Linux (e.g. Ubuntu/WSL): ansible-playbook -i "localhost," -c local playbook.yml
+# What we do: install packages so you can run the app in Kubernetes locally
+
+- name: Install tools for Weather Monitoring (Kubernetes + OpenTelemetry)
+  hosts: all
+  become: true
+  vars:
+    kind_version: "v0.20.0"
+  tasks:
+    - name: Update apt cache (Debian/Ubuntu)
+      apt:
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install Docker dependencies
+      apt:
+        name:
+          - ca-certificates
+          - curl
+          - gnupg
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Add Docker GPG key
+      apt_key:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Add Docker repository
+      apt_repository:
+        repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Install Docker
+      apt:
+        name: docker-ce
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Install kubectl
+      block:
+        - name: Download kubectl
+          get_url:
+            url: "https://dl.k8s.io/release/stable/bin/linux/amd64/kubectl"
+            dest: /usr/local/bin/kubectl
+            mode: "0755"
+        - name: Ensure kubectl is present
+          command: kubectl version --client
+          register: kubectl_check
+          changed_when: false
+      when: ansible_os_family == "Debian"
+
+    - name: Install Kind
+      block:
+        - name: Download Kind binary
+          get_url:
+            url: "https://github.com/kubernetes-sigs/kind/releases/download/{{ kind_version }}/kind-linux-amd64"
+            dest: /usr/local/bin/kind
+            mode: "0755"
+        - name: Check Kind
+          command: kind --version
+          register: kind_check
+          changed_when: false
+      when: ansible_os_family == "Debian"
+
+    - name: Print next steps
+      debug:
+        msg:
+          - "Docker, kubectl, and Kind are installed."
+          - "Run: kind create cluster --name weather-monitoring"
+          - "Then from project root: kubectl apply -f k8s/"

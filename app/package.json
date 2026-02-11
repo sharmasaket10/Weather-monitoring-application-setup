@@ -1,0 +1,24 @@
+{
+  "name": "weather-monitoring-app",
+  "version": "1.0.0",
+  "description": "Weather monitoring app with OpenTelemetry for Kubernetes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --enable-source-maps server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "@opentelemetry/api": "^1.7.0",
+    "@opentelemetry/sdk-node": "^0.45.1",
+    "@opentelemetry/auto-instrumentations-node": "^0.40.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.45.1",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.45.1",
+    "@opentelemetry/resources": "^1.22.0",
+    "@opentelemetry/sdk-metrics": "^1.22.0",
+    "@opentelemetry/semantic-conventions": "^1.22.0"
+  }
+}
