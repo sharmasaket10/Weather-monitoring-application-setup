@@ -136,6 +136,20 @@ This project builds a **weather monitoring application** step by step. Everythin
 
 ---
 
+## Deploy on Minikube
+
+See **[DEPLOY-MINIKUBE.md](DEPLOY-MINIKUBE.md)** for a one-command deploy script (`deploy-minikube.ps1`) and manual steps.
+
+## GitHub repository
+
+This project is intended to be the main code for:
+
+**https://github.com/sharmasaket10/Weather-monitoring-application-setup**
+
+See **[GITHUB.md](GITHUB.md)** for how to push to GitHub (first time and updates).
+
+---
+
 ## License
 
 All components used are open source. The code in this repo is provided as-is for learning and internal use.
